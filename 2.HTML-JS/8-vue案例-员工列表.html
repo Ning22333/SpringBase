@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    table{
+      width:  100%;
+      /* 设置单元格之间是连接还是隔离 */
+      border-collapse: collapse;
+    }
+    th,td{
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: center;    
+    }
+    th{
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+    .search-form{
+      display:flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap:10px;
+      margin: 20px 0;
+    }
+    .search-form input[type="text"], .search-form select{ 
+      padding:5px;
+      width: 300px;
+    }
+    .search-form button{ 
+      padding:5px 15px;
+    }
+  </style>
+</head>
+<body>
+  
+<div id="app"> 
+  username:{{serchForm.username}}
+  sex:{{serchForm.sex}}
+  position:{{serchForm.position}}
+  <form action="" method="post" class="search-form">
+    <lable for="username">姓名:</lable>
+    <input type="text" name="username" v-model="serchForm.username" placeholder="请输入用户名"></input>
+    <label for="sex">性别:</label>
+    <select name="sex" v-model="serchForm.sex">
+      <option value="0">请选择性别</option>
+      <option value="1">男</option>
+      <option value="2">女</option>
+    </select>
+    <label for="position">职位:</label>
+    <select name="position" v-model="serchForm.position">
+      <option value="0">请选择职位</option>
+      <option value="1">班主任</option>
+      <option value="2">讲师</option>
+      <option value="3">学生主管</option>
+      <option value="4">教研主管</option>
+      <option value="5">咨询师</option>
+    </select>
+    <button type="button" @click="search">查询</button>
+    <button type="reset">重置</button>
+  </form>
+  <table>
+    <thead>
+      <tr>
+        <th>姓名</th>
+        <th>性别</th>
+        <th>头像</th>
+        <th>职位</th>
+        <th>入职日期</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="emp in emplist" :key="emp.id">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.gender==1?'男生':'女生' }}</td>
+        <!-- v-bind解决插值不等式不能存在标签内部的问题 -->
+        <td><img class="avatar"  v-bind:src="emp.image" :alt="emp.name"></td>
+        <!-- v-if控制元素的显示和隐藏 --> 
+        <td>
+          <span v-if="emp.job==1">班主任</span>
+          <span v-else-if="emp.job==2">讲师</span>
+          <span v-else-if="emp.job==3">学生主管</span>
+          <span v-else-if="emp.job==4">教研主管</span>
+          <span v-else-if="emp.job==5">咨询师</span>
+          <span v-else>其他</span>
+        </td>
+        <td>{{ emp.entrydate }}</td>
+        <td>{{ emp.updatetime }}</td>
+        <td>
+          <button>编辑</button>
+          <button>删除</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+  <script type="module">
+  import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+  createApp({
+    data(){
+      return{
+        serchForm:{
+          username:'',
+          sex:'',
+          position:''
+        }
+        ,
+        emplist:[
+          { "id": 1,
+                "name": "谢逊",
+                "image": "https://web-framework.oss-cn-hangzhou.aliyuncs.com/2023/4.jpg",
+                "gender": 1,
+                "job": "1",
+                "entrydate": "2023-06-09",
+                "updatetime": "2024-09-30T14:59:38"
+              },
+              {
+                "id": 2,
+                "name": "韦一笑",
+                "image": "https://web-framework.oss-cn-hangzhou.aliyuncs.com/2023/1.jpg",
+                "gender": 1,
+                "job": "1",
+                "entrydate": "2020-05-09",
+                "updatetime": "2024-09-01T00:00:00"
+              },
+              {
+                "id": 3,
+                "name": "黛绮丝",
+                "image": "https://web-framework.oss-cn-hangzhou.aliyuncs.com/2023/2.jpg",
+                "gender": 2,
+                "job": "2",
+                "entrydate": "2021-06-01",
+                "updatetime": "2024-09-01T00:00:00"
+              }
+        ],
+
+      } 
+    }
+    ,
+    methods:{
+          search(){
+            console.log(this.serchForm)
+          }
+        }
+  }).mount('#app')
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+span {
+      color:rgb(178, 178, 178);
+    }
+a{
+  /* 去除超链接下划线 */
+  text-decoration: none;
+}
+p{
+  /* 设置行高 */
+  line-height: 2;
+  /* 设置首行缩进 */
+  text-indent: 2em;
+}

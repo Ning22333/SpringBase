@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .navbar {
+         background-color: #808080;/*灰色背景 */
+         /* block:块元素间居中有间隔
+         inline-block:块元素间不居中但间隔
+         none:无
+         flex:块元素间不居中也无间隔
+         grid:元素间纵向排列 */
+         display: flex;
+         /* 
+         flex-start: 从头开始排列
+         flex-end: 从尾开始排列
+         center： 居中排列
+         space-around: 平分剩余空间
+         space-between：先两边贴边，再平分剩余空间 
+         */
+         justify-content: space-between;
+         padding: 10px;
+         align-items: center;
+    }
+    .navbar a {
+         color: white; /* 白色文字 */
+         text-decoration: none; /* 去掉下划线 */
+    }
+    .navbar h1 {
+         color: white; /* 白色文字 */
+         margin:0;
+         font-weight: bold;
+    }
+    .search-form{
+      display:flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap:10px;
+      margin: 20px 0;
+    }
+    .search-form input[type="text"], .search-form select{ 
+      padding:5px;
+      width: 300px;
+    }
+    .search-form button{ 
+      padding:5px 15px;
+    }
+  </style>
+</head>
+<body>
+  <!--顶部导航栏-->
+  <div class="navbar">
+      <h1>Tlias智能学习辅助系统</h1>
+      <a href="#">退出登录</a>
+  </div>
+  <form action="" method="post" class="search-form">
+    <lable for="username">姓名:</lable>
+    <input type="text" name="username" placeholder="请输入用户名"></input>
+    <label for="sex">性别:</label>
+    <select name="sex">
+      <option value="0">请选择性别</option>
+      <option value="1">男</option>
+      <option value="2">女</option>
+    </select>
+    <label for="position">职位:</label>
+    <select name="position">
+      <option value="0">请选择职位</option>
+      <option value="1">班主任</option>
+      <option value="2">讲师</option>
+      <option value="3">学生主管</option>
+      <option value="4">教研主管</option>
+      <option value="5">咨询师</option>
+    </select>
+    <button type="submit">查询</button>
+    <button type="reset">重置</button>
+  </form>
+</body>
+</html>

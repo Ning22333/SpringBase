@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <form action="" method="post">
+    姓名:<input type="text" name="username"></input><br></br>
+    密码:<input type="password" name="password"></input><br></br>
+    性别:<input type="radio" name="gender" value="male">男</input>
+    <label><input type="radio" name="gender" value="female">女</input></label><br></br>
+    爱好:<label><input type="checkbox" name="hobby" value="java">java</input></label>
+        <!-- label标签作用：增加受点击区域 -->
+        <label><input type="checkbox" name="hobby" value="game">game</input></label>
+        <label><input type="checkbox" name="hobby" value="sing">sing</input></label><br></br>
+    图像:<input type="file" name="image"></input><br></br>
+    生日:<input type="date" name="birthday"></input><br></br>
+    时间:<input type="time" name="name"></input><br></br>
+    日期时间:<input type="datetime-local" name="datetime"></input><br></br>
+    学历:<select name="degree">
+      <option value="highschool">小学</option>
+      <option value="junior">初中</option>
+      <option value="senior">高中</option>
+      <option value="bachelor">本科</option>
+      <option value="master">硕士</option> 
+    </select><br></br>
+    描述:<textarea name="description" cols="30" rows="10"></textarea><br></br>
+    <input type="submit" value="提交"></input>
+    <input type="reset" value="重置"></input>
+    <input type="button" value="按钮"></input>    
+  </form>
+</body>
+</html>

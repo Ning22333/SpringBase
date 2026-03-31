@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+</body>
+<script>
+  //1.自定义对象
+  // let user={
+  //   name:"张三",
+  //   age:20,
+  //   sing:function(){
+  //     alert(this.name+"正在唱歌");
+  //   }
+  // }
+  // //2.访问对象的属性和方法
+  // alert(user.name); 
+  // user.sing();
+  let user={
+    name:"张三",
+    age:20
+  }
+  alert(JSON.stringify(user)); //将对象转换为字符串
+  let user2='{"name":"李四","age":18}';
+  alert(JSON.parse(user2).name); //将字符串转换为对象并访问其属性
+</script>
+</html>

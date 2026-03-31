@@ -1,0 +1,15 @@
+spring:
+  #应用名称
+  application:
+    name: springboot-mybatis-quickstart #键值对间需要空格隔开
+  #数据库配置
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/exam
+    username: root
+    password: 123456 #若以0开头则需要用引号引起来
+  #mybatis配置
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml

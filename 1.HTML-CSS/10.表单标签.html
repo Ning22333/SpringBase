@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>表单标签</title>
+</head>
+<body>
+  <!-- form表单:
+    action:表单数据提交的url地址
+    method:表单数据提交的方式
+      get:通过url地址提交数据，数据会显示在url地址后面，数据量有限制，安全性低
+      post:通过请求体提交数据，数据量无限制，安全性高 
+    注意：表单项要能够采集数据，必须得设置name属性，表示当前表单项的名字
+      -->
+  <form action="/save" method="get">
+    姓名：<input type="text" name="username"><br>
+    年龄：<input type="text" name="age"><br>
+    <input type="submit" value="提交"></input>
+    </form>
+</body>
+</html>

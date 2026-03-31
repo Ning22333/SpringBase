@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="button" id="btnget" value="获取数据get"></input>
+  <input type="button" id="btnpost" value="操作数据post"></input>
+  <script src="js/axios.js"></script>
+  <script>
+    //1.发送GET请求
+    document.querySelector('#btnget').addEventListener('click',()=>{
+      axios({
+        url:'https://mock.apifox.cn/m1/3083103-0-default/emps/list',
+        method:'get'
+      }).then(result=>{//成功回调函数
+        console.log(result.data)})
+        .catch(error=>{//失败回调函数
+        console.log(error)
+      });
+    });
+    //2.发送POST请求
+    document.querySelector('#btnpost').addEventListener('click',()=>{
+      axios({
+        url:'https://mock.apifox.cn/m1/3083103-0-default/emps/update',
+        method:'post'
+      }).then(result=>{//成功回调函数
+        console.log(result.data)})
+        .catch(error=>{//失败回调函数
+        console.log(error)
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .navbar {
+         background-color: #808080;/*灰色背景 */
+         /* block:块元素间居中有间隔
+         inline-block:块元素间不居中但间隔
+         none:无
+         flex:块元素间不居中也无间隔
+         grid:元素间纵向排列 */
+         display: flex;
+         /* 
+         flex-start: 从头开始排列
+         flex-end: 从尾开始排列
+         center： 居中排列
+         space-around: 平分剩余空间
+         space-between：先两边贴边，再平分剩余空间 
+         */
+         justify-content: space-between;
+         padding: 10px;
+         align-items: center;
+    }
+    .navbar a {
+         color: white; /* 白色文字 */
+         text-decoration: none; /* 去掉下划线 */
+    }
+    .navbar h1 {
+         color: white; /* 白色文字 */
+         margin:0;
+         font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!--顶部导航栏-->
+  <div class="navbar">
+      <h1>Tlias智能学习辅助系统</h1>
+      <a href="#">退出登录</a>
+  </div>
+</body>
+</html>

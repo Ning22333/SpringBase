@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="button" id="btn1" value="Click Me"></input>
+  <input type="button" id="btn2" value="Click Me2"></input>
+</body>
+<!-- 时间监听三要素：事件源、事件类型、事件触发执行的函数 -->
+<script>let btn1=document.querySelector('#btn1');
+  //多次绑定，多次调用
+  btn1.addEventListener('click',function(){
+    alert("按钮1被点击了");
+  });
+  btn1.addEventListener('click',function(){
+    alert("按钮1又被点击了");
+  });
+  //多次绑定，单次覆盖调用
+  let btn2=document.querySelector('#btn2').onclick=()=>{alert("按钮2被点击了");};
+  btn2=document.querySelector('#btn2').onclick=()=>{alert("按钮2又被点击了");};
+  </script>
+</html>

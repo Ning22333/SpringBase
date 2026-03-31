@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ning.mapper.UserMapper">
+    <!--resultType:查询返回的单条记录所封装的类型-->
+    <!-- 简单的SQL语言用注释方法，复杂的SQL方法用xml方法-->
+    <select id="findAll" resultType="com.ning.pojo.User">
+        select * from user
+    </select>
+</mapper>
